@@ -79,6 +79,8 @@ export function createTimeline(
   label.append(heading, value, slider, ticks);
   container.replaceChildren(label);
   value.textContent = ALL_YEARS.label;
+  // Without this, screen readers read the starting position as "0" rather than its name.
+  slider.setAttribute("aria-valuetext", ALL_YEARS.label);
 
   return {
     reset() {

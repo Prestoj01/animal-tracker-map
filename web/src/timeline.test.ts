@@ -41,6 +41,8 @@ describe("createTimeline", () => {
     const timeline = createTimeline(container, onChange);
     const slider = container.querySelector("input") as HTMLInputElement;
     expect(container.querySelector("output")?.textContent).toBe("All years");
+    // Named from the start, not only once the slider has moved.
+    expect(slider.getAttribute("aria-valuetext")).toBe("All years");
 
     slider.value = "2";
     slider.dispatchEvent(new Event("input"));
