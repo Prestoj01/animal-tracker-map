@@ -188,8 +188,13 @@ describe("renderSpeciesPicker", () => {
 
     expect(badges("s0")).toEqual([
       ["Sightings", false],
-      ["Tracks", true],
+      ["Tracks: none yet", true],
     ]);
+    // Screen readers hear the card's name with its badges, so missing data is spelled out.
+    expect(
+      checkbox("s0").closest(".species-card")?.querySelector(".badge-missing .visually-hidden")
+        ?.textContent,
+    ).toBe(": none yet");
     expect(badges("s1")).toEqual([]);
 
     await renderSpeciesPicker(container, async () => manySpecies, handlers, {

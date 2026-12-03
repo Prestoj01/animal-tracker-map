@@ -112,6 +112,11 @@ function createBadges(counts: Summary[string] | undefined): HTMLElement | null {
   const add = (text: string, available: boolean, title: string) => {
     const badge = element("span", available ? "badge" : "badge badge-missing", text);
     badge.title = title;
+    // The dimmed look and the tooltip don't reach screen readers, which read the
+    // badges as part of the card's name, so say in words when data is missing.
+    if (!available) {
+      badge.append(element("span", "visually-hidden", ": none yet"));
+    }
     badges.append(badge);
   };
   add(
