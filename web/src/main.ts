@@ -10,7 +10,8 @@ import { createProfilePanel } from "./profilePanel";
 import { loadProfiles } from "./profiles";
 import { loadSightings } from "./sightings";
 import { cached, createSightingsController } from "./sightingsController";
-import { loadSpecies } from "./species";
+import { once } from "./once";
+import { loadSpecies as fetchSpecies } from "./species";
 import { copyText, readAnimals, withAnimals } from "./shareLink";
 import { renderSpeciesPicker, SURPRISE_COUNT, type PickerApi } from "./speciesPicker";
 import { loadSummary } from "./summary";
@@ -80,17 +81,9 @@ playButton.addEventListener("click", () => {
 });
 
 // Both are shared by the cards and the profile panel, so each loads once.
-function once<T>(load: () => Promise<T>): () => Promise<T> {
-  let request: Promise<T> | undefined;
-  return () => {
-    request ??= load().catch((error: unknown) => {
-      request = undefined;
-      throw error;
-    });
-    return request;
-  };
-}
 const summary = once(loadSummary);
+// The picker, Near me and the game all need the animal list; fetch it once for all three.
+const loadSpecies = once(fetchSpecies);
 const profiles = createProfilePanel(byId("profile"), once(loadProfiles), () =>
   summary().catch(() => null),
 );
