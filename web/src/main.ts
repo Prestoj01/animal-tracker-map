@@ -111,13 +111,19 @@ const isPhone = () => window.matchMedia("(max-width: 40rem)").matches;
 const linkedAnimals = readAnimals(window.location.search);
 
 const shareButton = byId("share");
+// A changed button label isn't reliably read out, so screen readers get a status message too.
+const shareStatus = byId("share-status");
 let shareReset: ReturnType<typeof setTimeout> | undefined;
 shareButton.addEventListener("click", async () => {
   const link = window.location.href;
   if (await copyText(link)) {
     shareButton.textContent = "✓ Link copied";
+    shareStatus.textContent = "Link to this map copied";
     clearTimeout(shareReset);
-    shareReset = setTimeout(() => (shareButton.textContent = "🔗 Share"), 2000);
+    shareReset = setTimeout(() => {
+      shareButton.textContent = "🔗 Share";
+      shareStatus.textContent = "";
+    }, 2000);
   } else {
     // Some browsers block the clipboard; let the reader copy it themselves.
     window.prompt("Copy this link to share the map:", link);
