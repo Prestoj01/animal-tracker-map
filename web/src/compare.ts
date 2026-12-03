@@ -21,6 +21,23 @@ export interface Stats {
   longestKm: number | null;
 }
 
+/**
+ * The smallest and largest values, or nulls if there are none. A loop rather than
+ * Math.min(...), which runs out of stack on very long lists.
+ */
+function range(values: number[]): [min: number | null, max: number | null] {
+  if (values.length === 0) {
+    return [null, null];
+  }
+  let min = Infinity;
+  let max = -Infinity;
+  for (const value of values) {
+    min = Math.min(min, value);
+    max = Math.max(max, value);
+  }
+  return [min, max];
+}
+
 /** The figures compared for one animal. */
 export function computeStats(sightings: Sightings, tracks: Tracks): Stats {
   const latitudes = sightings.points.map(([, latitude]) => latitude);
@@ -32,15 +49,17 @@ export function computeStats(sightings: Sightings, tracks: Tracks): Stats {
       0,
     ),
   );
+  const [south, north] = range(latitudes);
+  const [firstYear, lastYear] = range(years);
   return {
     places: countPlaces(sightings.points),
     records: sightings.totalRecords,
-    north: latitudes.length ? Math.max(...latitudes) : null,
-    south: latitudes.length ? Math.min(...latitudes) : null,
-    firstYear: years.length ? Math.min(...years) : null,
-    lastYear: years.length ? Math.max(...years) : null,
+    north,
+    south,
+    firstYear,
+    lastYear,
     tracked: tracks.tracks.length,
-    longestKm: journeys.length ? Math.max(...journeys) : null,
+    longestKm: range(journeys)[1],
   };
 }
 

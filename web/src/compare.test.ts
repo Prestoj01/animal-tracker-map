@@ -73,6 +73,16 @@ describe("computeStats", () => {
     const stats = computeStats({ speciesId: "x", totalRecords: 0, points: [] }, noTracks("x"));
     expect(stats).toMatchObject({ places: 0, north: null, firstYear: null, longestKm: null });
   });
+
+  it("handles a very long list of sightings", () => {
+    const points = Array.from({ length: 300_000 }, (_, index): [number, number, number] => [
+      0,
+      (index % 100) - 50,
+      1950 + (index % 70),
+    ]);
+    const stats = computeStats({ speciesId: "x", totalRecords: 1, points }, noTracks("x"));
+    expect(stats).toMatchObject({ north: 49, south: -50, firstYear: 1950, lastYear: 2019 });
+  });
 });
 
 describe("formatLatitude", () => {

@@ -66,6 +66,13 @@ describe("nearestSightings", () => {
     expect(ranked.map(({ species }) => species.id)).toEqual(["lion", "tiger"]);
     expect(ranked[0].km).toBeLessThan(15);
   });
+
+  it("handles a species with a very long list of places", () => {
+    const far: [number, number] = [-120, 45];
+    const points = Array.from({ length: 300_000 }, () => far);
+    const ranked = nearestSightings(NAIROBI, [{ species: lion, points: [...points, [36.8, -1.2]] }]);
+    expect(ranked[0].km).toBeLessThan(15);
+  });
 });
 
 describe("formatDistance", () => {

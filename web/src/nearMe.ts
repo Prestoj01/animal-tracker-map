@@ -33,10 +33,14 @@ export function nearestSightings(
 ): Nearby[] {
   return sightings
     .filter(({ points }) => points.length > 0)
-    .map(({ species, points }) => ({
-      species,
-      km: Math.min(...points.map((point) => distanceKm(here, point))),
-    }))
+    .map(({ species, points }) => {
+      // A loop rather than Math.min(...), which runs out of stack on very long lists.
+      let km = Infinity;
+      for (const point of points) {
+        km = Math.min(km, distanceKm(here, point));
+      }
+      return { species, km };
+    })
     .sort((a, b) => a.km - b.km);
 }
 
