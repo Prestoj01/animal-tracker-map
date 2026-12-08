@@ -59,6 +59,19 @@ describe("createProfilePanel", () => {
     expect(links).toContain("https://en.wikipedia.org/wiki/Cougar");
   });
 
+  it("drops a photo that fails to load, with its credit, and keeps the rest", async () => {
+    const profilePanel = createProfilePanel(panel, async () => profiles, async () => summary);
+    profilePanel.open(puma);
+    await flush();
+
+    panel.querySelector("img")?.dispatchEvent(new Event("error"));
+
+    expect(panel.querySelector("figure")).toBeNull();
+    expect(panel.textContent).not.toContain("Jane Doe");
+    expect(panel.querySelector("h2")?.textContent).toContain("Puma");
+    expect(panel.textContent).toContain("The cougar is a large cat.");
+  });
+
   it("works without a photo or a summary", async () => {
     const profilePanel = createProfilePanel(
       panel,

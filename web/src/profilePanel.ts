@@ -52,6 +52,8 @@ function renderProfile(
     const image = document.createElement("img");
     image.src = profile.photo.url;
     image.alt = species.commonName;
+    // A photo that can't be fetched would show as a broken image, so it goes, credit and all.
+    image.addEventListener("error", () => figure.remove());
     const licence = profile.photo.licenceUrl
       ? newTabLink(profile.photo.licenceUrl, profile.photo.licence)
       : profile.photo.licence;
