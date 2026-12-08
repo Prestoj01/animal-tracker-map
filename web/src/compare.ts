@@ -201,8 +201,14 @@ export function createComparePanel(
     body.replaceChildren(table(stats), note);
   };
 
+  // Where focus returns when the reader closes the panel themselves.
+  let returnFocus: HTMLElement | null = null;
+
   const api: ComparePanel = {
     open() {
+      if (panel.hidden) {
+        returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      }
       onOpen();
       panel.hidden = false;
       void render();
@@ -222,10 +228,17 @@ export function createComparePanel(
       return !panel.hidden;
     },
   };
-  close.addEventListener("click", api.close);
+  // Closing from inside the panel sends focus back to where the reader was. Other
+  // closes, such as opening a profile, leave focus to whatever opens next.
+  const dismiss = () => {
+    api.close();
+    returnFocus?.focus();
+    returnFocus = null;
+  };
+  close.addEventListener("click", dismiss);
   panel.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      api.close();
+      dismiss();
     }
   });
   return api;

@@ -172,4 +172,27 @@ describe("createComparePanel", () => {
     panel.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(panel.hidden).toBe(true);
   });
+
+  it("returns focus to the opener when the reader closes it, but not otherwise", () => {
+    const opener = document.createElement("button");
+    document.body.append(opener);
+    const compare = createComparePanel(panel, loaders());
+
+    opener.focus();
+    compare.open();
+    expect(document.activeElement).toBe(panel.querySelector(".profile-close"));
+    panel.querySelector<HTMLButtonElement>(".profile-close")?.click();
+    expect(document.activeElement).toBe(opener);
+
+    opener.focus();
+    compare.open();
+    panel.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(document.activeElement).toBe(opener);
+
+    // Closed by something else, such as a profile opening, focus stays put.
+    opener.focus();
+    compare.open();
+    compare.close();
+    expect(document.activeElement).not.toBe(opener);
+  });
 });
