@@ -11,6 +11,7 @@ import {
 import "maplibre-gl/dist/maplibre-gl.css";
 // MapLibre ships its worker as a separate file, which the bundler only emits if imported.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import { hideMapStatus, showMapFailed, showMapMessage } from "./mapStatus";
 import { pointYear, type Point, type SightingPoint } from "./sightings";
 import { ALL_YEARS, type Period } from "./timeline";
 import type { TrackColouring } from "./trackColouring";
@@ -41,7 +42,6 @@ const SPIN_SECONDS_PER_TURN = 120;
 function prefersReducedMotion(): boolean {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
-const FAILED_MESSAGE = "The map could not be loaded. Check your connection and reload the page.";
 
 export type LayerKind = "sightings" | "tracks";
 
@@ -76,12 +76,7 @@ export function createMap(
   status: HTMLElement,
   { onTracksChange = () => {} }: MapOptions = {},
 ): SightingsMap {
-  const show = (text: string) => {
-    status.textContent = text;
-    status.hidden = false;
-  };
-
-  show("Loading map…");
+  showMapMessage(status, "Loading map…");
 
   let map: MapLibreMap;
   try {
@@ -96,7 +91,7 @@ export function createMap(
   } catch (error) {
     // The constructor throws when the browser has no WebGL.
     console.error("Could not create the map", error);
-    show(FAILED_MESSAGE);
+    showMapFailed(status);
     return {
       showSightings() {},
       showTracks() {},
@@ -123,7 +118,7 @@ export function createMap(
   const whenLoaded: (() => void)[] = [];
   const timer = setTimeout(() => {
     console.error("The map did not load in time");
-    show(FAILED_MESSAGE);
+    showMapFailed(status);
   }, LOAD_TIMEOUT_MS);
 
   // A slowly turning globe until someone touches the map or picks an animal.
@@ -147,7 +142,7 @@ export function createMap(
   map.on("load", () => {
     loaded = true;
     clearTimeout(timer);
-    status.hidden = true;
+    hideMapStatus(status);
     // Zoomed out the world is a globe; it flattens into a normal map as you zoom in.
     map.setProjection({ type: "globe" });
     map.setSky({
@@ -164,7 +159,7 @@ export function createMap(
     // After the first load this is usually one missing tile, not a broken map.
     if (!loaded) {
       clearTimeout(timer);
-      show(FAILED_MESSAGE);
+      showMapFailed(status);
     }
   });
 

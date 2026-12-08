@@ -640,6 +640,26 @@ button:disabled {
   transform: translateX(-50%);
 }
 
+/* A failed map sits in the open, above the profile and Compare panels, so it is never covered. */
+.map-status-failed {
+  top: 50%;
+  z-index: 4;
+  max-width: min(24rem, 80%);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+/* On phones the drawer covers the lower half, and the buttons and legend the top. */
+@media (max-width: 40rem) {
+  .map-status-failed {
+    top: 35%;
+  }
+}
+
+.map-status-failed button {
+  margin-left: 0.25rem;
+}
+
 .legend {
   position: absolute;
   bottom: 2.5rem;

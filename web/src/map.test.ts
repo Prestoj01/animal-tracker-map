@@ -192,9 +192,11 @@ describe("createMap", () => {
   it("clears a timed-out failure if the map loads late", () => {
     start();
     vi.advanceTimersByTime(15000);
+    expect(status.querySelector("button")?.textContent).toBe("Reload");
     mock.handlers.get("load")?.({});
 
     expect(status.hidden).toBe(true);
+    expect(status.classList.contains("map-status-failed")).toBe(false);
   });
 
   it("stays visible through errors after loading", () => {

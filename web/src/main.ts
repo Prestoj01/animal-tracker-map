@@ -5,6 +5,7 @@ import { citationNodes, loadGbifCitation } from "./gbifCitation";
 import { PRESETS } from "./catalog";
 import { createLazyMap } from "./lazyMap";
 import type { LayerKind } from "./map";
+import { showMapFailed } from "./mapStatus";
 import { createNearMe, locate } from "./nearMe";
 import { createProfilePanel } from "./profilePanel";
 import { loadProfiles } from "./profiles";
@@ -46,10 +47,7 @@ const map = createLazyMap(
       },
     }),
   ),
-  () => {
-    mapStatus.textContent = "The map could not be loaded. Check your connection and reload the page.";
-    mapStatus.hidden = false;
-  },
+  () => showMapFailed(mapStatus),
 );
 
 // Replays every track on the map from its start, as a moving dot drawing its line.
