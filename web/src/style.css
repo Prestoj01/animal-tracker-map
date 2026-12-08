@@ -1315,8 +1315,9 @@ button:disabled {
     max-height: calc(100dvh - 120px - 1.5rem);
   }
 
+  /* Below the Share and Compare buttons, which show whenever the legend does. */
   .legend {
-    top: 0.75rem;
+    top: 3.25rem;
     bottom: auto;
     left: 0.75rem;
   }
