@@ -52,7 +52,8 @@ describe("citationNodes", () => {
   it("links the DOI inside the citation", () => {
     const paragraph = document.createElement("p");
     paragraph.append(...citationNodes(valid));
-    expect(paragraph.textContent).toBe(valid.citation);
+    // Screen readers also hear that the link opens a new tab.
+    expect(paragraph.textContent).toBe(`${valid.citation} (opens in a new tab)`);
     expect(paragraph.querySelector("a")?.href).toBe(valid.url);
   });
 

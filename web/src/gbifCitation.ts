@@ -1,3 +1,5 @@
+import { newTabLink } from "./newTabLink";
+
 export interface GbifCitation {
   doi: string;
   url: string;
@@ -44,11 +46,7 @@ export function citationNodes(citation: GbifCitation | null): (string | Node)[] 
   if (!citation) {
     return [GBIF_FALLBACK];
   }
-  const link = document.createElement("a");
-  link.href = citation.url;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = citation.url;
+  const link = newTabLink(citation.url, citation.url);
   const [before, after = ""] = citation.citation.split(citation.url);
   return [before, link, after];
 }

@@ -49,7 +49,7 @@ describe("createProfilePanel", () => {
     expect(panel.querySelector("h2")?.textContent).toContain("Puma");
     expect(panel.querySelector("img")?.getAttribute("alt")).toBe("Puma");
     expect(panel.querySelector("figcaption")?.textContent).toBe(
-      "Photo: Jane Doe, CC BY-SA 4.0, via Wikimedia Commons",
+      "Photo: Jane Doe, CC BY-SA 4.0 (opens in a new tab), via Wikimedia Commons (opens in a new tab)",
     );
     expect(panel.textContent).toContain("The cougar is a large cat.");
     expect(panel.textContent).toContain("120 places");

@@ -1,4 +1,5 @@
 import { speciesIcon } from "./catalog";
+import { newTabLink } from "./newTabLink";
 import type { Profile, Profiles } from "./profiles";
 import type { Species } from "./species";
 import type { Summary } from "./summary";
@@ -6,15 +7,6 @@ import type { Summary } from "./summary";
 export interface ProfilePanel {
   open(species: Species): void;
   close(): void;
-}
-
-function link(href: string, text: string): HTMLAnchorElement {
-  const anchor = document.createElement("a");
-  anchor.href = href;
-  anchor.target = "_blank";
-  anchor.rel = "noopener";
-  anchor.textContent = text;
-  return anchor;
 }
 
 function paragraph(className: string, ...content: (Node | string)[]): HTMLParagraphElement {
@@ -61,14 +53,14 @@ function renderProfile(
     image.src = profile.photo.url;
     image.alt = species.commonName;
     const licence = profile.photo.licenceUrl
-      ? link(profile.photo.licenceUrl, profile.photo.licence)
+      ? newTabLink(profile.photo.licenceUrl, profile.photo.licence)
       : profile.photo.licence;
     const caption = document.createElement("figcaption");
     caption.append(
       `Photo: ${profile.photo.author}, `,
       licence,
       ", via ",
-      link(profile.photo.sourceUrl, "Wikimedia Commons"),
+      newTabLink(profile.photo.sourceUrl, "Wikimedia Commons"),
     );
     figure.append(image, caption);
     parts.push(figure);
@@ -93,7 +85,7 @@ function renderProfile(
   parts.push(
     paragraph(
       "profile-credit",
-      link(profile.url, "Read more on Wikipedia"),
+      newTabLink(profile.url, "Read more on Wikipedia"),
       " · Text CC BY-SA 4.0",
     ),
   );

@@ -1,5 +1,6 @@
 import { speciesIcon } from "./catalog";
 import type { SightingsMap } from "./map";
+import { newTabLink } from "./newTabLink";
 import { countPlaces, pointYear, type SightingPoint, type Sightings } from "./sightings";
 import type { Species } from "./species";
 import type { PickerHandlers, RowStatus } from "./speciesPicker";
@@ -68,11 +69,7 @@ function sourceEntry(species: Species, study: NonNullable<Tracks["study"]>): HTM
   name.textContent = species.commonName;
   const years =
     study.firstYear && study.lastYear ? `, ${study.firstYear}–${study.lastYear}` : "";
-  const link = document.createElement("a");
-  link.href = study.url;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = "Movebank study";
+  const link = newTabLink(study.url, "Movebank study");
   entry.append(name, `: ${study.citation} (${licenceName(study.licenseType)}${years}). `, link);
   return entry;
 }
