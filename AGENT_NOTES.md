@@ -3,6 +3,27 @@
 Notes from the daily code-improvement agent. Each run adds a dated entry; the
 date of the latest entry decides which repo the agent works on next.
 
+## 2026-12-08
+
+Changed:
+- Map failure message: it now sits above the profile and Compare panels (in the middle on desktop, a third of the way down on phones) and has a Reload button. The picked animals come back after reloading, because they are in the address. The helpers are in `web/src/mapStatus.ts`.
+- Phones: the legend started at the same spot as the Share and Compare buttons, which covered its first animal. It now starts below them.
+- Links that open a new tab (profile credits, Movebank study links, the GBIF DOI) now say "(opens in a new tab)" to screen readers, through `web/src/newTabLink.ts`.
+- A profile photo that fails to load is removed with its credit, instead of showing a broken image.
+- Closing the Compare panel with its button or Escape returns focus to where it was (normally the Compare button).
+- "Play journeys" and "Colour tracks by month" only appear once the map has loaded. Before, they appeared even when the map had failed, and Play did nothing.
+
+Checks: `npm ci`, lint, 208 tests and the build all passed. I served the built site and checked it in headless Chromium at desktop and phone sizes, both in its failed-map state and with a stand-in map style served in place of OpenFreeMap (which the sandbox can't reach), so the loaded map was checked too. No console errors besides the blocked tile server. The pipeline was not changed.
+
+Notes on older ideas:
+- "Profile photos have no width or height": the photo already has `aspect-ratio: 3 / 2` in CSS, so the panel does not jump. Nothing to do.
+- The `pool: 'vmThreads'` test speed-up is still open; it is a test-config change, so ask first.
+
+Ideas for later:
+- Phones: the "Play journeys" panel (top right) touches the Compare button when both show on a 390 px-wide screen.
+- On desktop the map failure message can cover part of an open profile or Compare panel. It stays readable and the panels scroll, but a spot clear of both would be better.
+- Compare: when only some animals fail to load, their column says "Couldn't load" with no way to retry just those.
+
 ## 2026-12-03
 
 Changed:

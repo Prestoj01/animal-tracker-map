@@ -151,6 +151,9 @@ export function createMap(
       "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0],
     });
     whenLoaded.splice(0).forEach((run) => run());
+    if (trackData.size > 0) {
+      onTracksChange(true);
+    }
     spin();
   });
 
@@ -401,7 +404,10 @@ export function createMap(
         tracks.flatMap((track) => track.points.map(([lon, lat]): Point => [lon, lat])),
       );
       trackData.set(id, { name, color, tracks });
-      onTracksChange(true);
+      // Replays need a working map, so a map still loading reports its tracks once it loads.
+      if (loaded) {
+        onTracksChange(true);
+      }
       whenReady(layerId("tracks", id), () =>
         add("tracks", id, null, trackFeatures(name, tracks, 1), {
           "line-color": lineColor(color),

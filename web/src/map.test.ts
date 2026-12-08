@@ -341,6 +341,23 @@ describe("createMap", () => {
     expect(onTracksChange).toHaveBeenLastCalledWith(false);
   });
 
+  it("waits for the map to load before offering tracks, and never if it fails", () => {
+    const onTracksChange = vi.fn();
+    const map = createMap(document.createElement("div"), status, { onTracksChange });
+
+    map.showTracks("lion", "Lion", "#000", [line([1, 2], [3, 4])]);
+    expect(onTracksChange).not.toHaveBeenCalled();
+
+    mock.handlers.get("load")?.({});
+    expect(onTracksChange.mock.calls).toEqual([[true]]);
+
+    const failed = vi.fn();
+    const broken = createMap(document.createElement("div"), status, { onTracksChange: failed });
+    broken.showTracks("lion", "Lion", "#000", [line([1, 2], [3, 4])]);
+    vi.advanceTimersByTime(15000);
+    expect(failed).not.toHaveBeenCalled();
+  });
+
   it("replays tracks from their start, with a moving dot, then restores them", () => {
     const map = loadedMap();
     map.showTracks("lion", "Lion", "#123456", [line([0, 0], [10, 0], [20, 0])]);
