@@ -216,4 +216,17 @@ describe("createNearMe", () => {
     close.click();
     expect(container.hidden).toBe(true);
   });
+
+  it("returns focus to the button that opened it when closed", async () => {
+    const opener = document.createElement("button");
+    document.body.replaceChildren(opener, container);
+    opener.focus();
+    await createNearMe(container, options()).start();
+    const close = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "Close",
+    ) as HTMLButtonElement;
+    close.focus();
+    close.click();
+    expect(document.activeElement).toBe(opener);
+  });
 });

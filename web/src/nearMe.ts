@@ -143,6 +143,9 @@ export function createNearMe(container: HTMLElement, options: NearMeOptions): Ne
       ),
       button("Close", () => {
         container.hidden = true;
+        // The focused Close button just disappeared, so send focus back to where Near me began.
+        opener?.focus();
+        opener = null;
       }),
     );
     const note = document.createElement("p");
@@ -161,6 +164,8 @@ export function createNearMe(container: HTMLElement, options: NearMeOptions): Ne
   };
 
   let running: Promise<void> | null = null;
+  // Where focus returns when the list is closed: the button that asked for it.
+  let opener: HTMLElement | null = null;
 
   const run = async () => {
     message("Finding where you are…");
@@ -204,6 +209,11 @@ export function createNearMe(container: HTMLElement, options: NearMeOptions): Ne
   };
 
   const start = () => {
+    const active = document.activeElement;
+    // A "Try again" inside the panel keeps the original opener.
+    if (active instanceof HTMLElement && active !== document.body && !container.contains(active)) {
+      opener = active;
+    }
     running ??= run().finally(() => (running = null));
     return running;
   };
