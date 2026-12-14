@@ -147,9 +147,15 @@ export function createNearMe(container: HTMLElement, options: NearMeOptions): Ne
     );
     const note = document.createElement("p");
     note.className = "nearby-note";
-    note.textContent = someFailed
-      ? "Some animals could not be checked, so they are missing from this list."
-      : "Your location stays on your device.";
+    if (someFailed) {
+      // Sightings that did load are cached, so trying again only fetches the missing animals.
+      note.append(
+        "Some animals could not be checked, so they are missing from this list. ",
+        button("Try again", () => void start()),
+      );
+    } else {
+      note.textContent = "Your location stays on your device.";
+    }
     container.replaceChildren(heading, list, actions, note);
     container.hidden = false;
   };

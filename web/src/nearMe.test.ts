@@ -180,6 +180,29 @@ describe("createNearMe", () => {
     expect(container.textContent).toContain("Could not load the animal sightings");
   });
 
+  it("offers to check again for animals that could not be checked", async () => {
+    let tigerFails = true;
+    const nearMe = createNearMe(
+      container,
+      options({
+        loadPoints: async (id) => {
+          if (id === "tiger" && tigerFails) {
+            throw new Error("offline");
+          }
+          return id === "tiger" ? [DELHI] : ([[36.9, -1.4]] as SightingPoint[]);
+        },
+      }),
+    );
+    await nearMe.start();
+    expect(container.textContent).not.toContain("Tiger");
+
+    tigerFails = false;
+    container.querySelector<HTMLButtonElement>(".nearby-note button")?.click();
+    await vi.waitFor(() => expect(container.textContent).toContain("Tiger"));
+    expect(container.textContent).toContain("Your location stays on your device.");
+    expect(container.querySelector(".nearby-note button")).toBeNull();
+  });
+
   it("has an empty state", async () => {
     await createNearMe(container, options({ loadPoints: async () => [] })).start();
     expect(container.textContent).toContain("No animal sightings are available yet");
