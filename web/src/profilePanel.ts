@@ -17,7 +17,8 @@ function paragraph(className: string, ...content: (Node | string)[]): HTMLParagr
 }
 
 function plural(count: number, one: string, many: string): string {
-  return `${count.toLocaleString()} ${count === 1 ? one : many}`;
+  // English digit grouping, like the rest of the page's English text (1,358, not 1.358).
+  return `${count.toLocaleString("en")} ${count === 1 ? one : many}`;
 }
 
 function facts(counts: Summary[string]): HTMLElement {

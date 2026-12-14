@@ -59,6 +59,19 @@ describe("createProfilePanel", () => {
     expect(links).toContain("https://en.wikipedia.org/wiki/Cougar");
   });
 
+  it("groups large counts the English way whatever the browser's language", async () => {
+    const toLocaleString = vi.spyOn(Number.prototype, "toLocaleString");
+    const profilePanel = createProfilePanel(
+      panel,
+      async () => profiles,
+      async () => ({ puma: { sightings: 1358, tracks: 0 } }),
+    );
+    profilePanel.open(puma);
+    await flush();
+    expect(panel.textContent).toContain("1,358 places");
+    expect(toLocaleString).toHaveBeenCalledWith("en");
+  });
+
   it("drops a photo that fails to load, with its credit, and keeps the rest", async () => {
     const profilePanel = createProfilePanel(panel, async () => profiles, async () => summary);
     profilePanel.open(puma);

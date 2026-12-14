@@ -3,6 +3,22 @@
 Notes from the daily code-improvement agent. Each run adds a dated entry; the
 date of the latest entry decides which repo the agent works on next.
 
+## 2026-12-14
+
+Changed:
+- Phones: "Play journeys" now sits centred just above the drawer (at peek height) instead of at the top. On a 390 px-wide phone it was covering the Compare button, not only touching it, and a long legend name (such as African forest elephant) reached it too.
+- Compare: when only some animals fail to load, a "Could not load Tiger." line with a "Try again" button now appears under the table. Data that did load is cached, so only the failed animals are fetched again.
+- Near me: the "Some animals could not be checked" note now has a "Try again" button.
+- Closing the Near me list returns focus to the button that opened it (it went to the page body before). Same for "Stop playing" in Guess the animal.
+- Profile panel counts now use English digit grouping (1,358), like the cards and Compare. Before, they followed the browser's language, so a German browser showed 1.358.
+
+Checks: `npm ci`, lint, 213 tests and the build all passed. I served the built site and checked it in headless Chromium at desktop and phone sizes, with a stand-in map style in place of OpenFreeMap (which the sandbox can't reach), and once with the map failing. I blocked one animal's data to see the new retry buttons, used a German locale for the profile counts, and checked where focus lands after closing Near me and the game. No console errors besides the requests I blocked on purpose. The pipeline was not changed.
+
+Ideas for later:
+- On desktop the map failure message can still cover part of an open profile or Compare panel (from 2026-12-08).
+- The journey replay's progress bar is hidden from screen readers, and the end of a replay isn't announced; a short status message ("Replay finished") would help.
+- The `pool: 'vmThreads'` test speed-up is still open; it is a test-config change, so ask first.
+
 ## 2026-12-08
 
 Changed:
