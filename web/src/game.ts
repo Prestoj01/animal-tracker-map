@@ -82,6 +82,8 @@ export function createGame(container: HTMLElement, options: GameOptions): Game {
   let playing = false;
   // Each round has its own token, so a slow load can't show an old round.
   let round = 0;
+  // Where focus returns when the reader stops the game: the button that started it.
+  let opener: HTMLElement | null = null;
 
   const scoreText = () => (played === 0 ? "" : `Score: ${score} of ${played}`);
 
@@ -91,7 +93,17 @@ export function createGame(container: HTMLElement, options: GameOptions): Game {
     const score = document.createElement("p");
     score.className = "game-score";
     score.textContent = scoreText();
-    const stop = button("Stop playing", () => game.stop(), "game-stop");
+    const stop = button(
+      "Stop playing",
+      () => {
+        // Remember it first: stopping clears it.
+        const returnTo = opener;
+        game.stop();
+        // The focused button just disappeared, so send focus back to where the game began.
+        returnTo?.focus();
+      },
+      "game-stop",
+    );
     container.replaceChildren(heading, ...content, score, stop);
     container.hidden = false;
   };
@@ -186,6 +198,8 @@ export function createGame(container: HTMLElement, options: GameOptions): Game {
         return;
       }
       playing = true;
+      const active = document.activeElement;
+      opener = active instanceof HTMLElement && active !== document.body ? active : null;
       score = 0;
       played = 0;
       options.onPlayingChange(true);
@@ -197,6 +211,7 @@ export function createGame(container: HTMLElement, options: GameOptions): Game {
       }
       playing = false;
       round += 1;
+      opener = null;
       options.hide();
       container.hidden = true;
       container.replaceChildren();

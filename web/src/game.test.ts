@@ -160,4 +160,16 @@ describe("createGame", () => {
     expect(setup.show).not.toHaveBeenCalled();
     expect(container.hidden).toBe(true);
   });
+
+  it("returns focus to the button that started it when stopped from the panel", async () => {
+    const opener = document.createElement("button");
+    document.body.append(opener);
+    opener.focus();
+    const game = createGame(container, options());
+    game.start();
+    await vi.waitFor(() => expect(choiceButtons()).toHaveLength(CHOICES));
+
+    button("Stop playing").click();
+    expect(document.activeElement).toBe(opener);
+  });
 });
