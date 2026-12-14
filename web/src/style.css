@@ -1322,14 +1322,13 @@ button:disabled {
     left: 0.75rem;
   }
 
-  /* Above the drawer at peek height. */
+  /*
+   * Just above the drawer at peek height (120px). At the top it covered the
+   * Compare button on narrow phones.
+   */
   .playback {
-    top: 0.75rem;
-    bottom: auto;
-    left: auto;
-    right: 3.25rem;
+    bottom: calc(120px + 0.75rem);
     min-width: 0;
-    transform: none;
   }
 
   .species-grid {
