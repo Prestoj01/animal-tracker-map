@@ -162,6 +162,27 @@ describe("createComparePanel", () => {
     expect(cells()[0]).toEqual(["Places recorded", "3", "Couldn't load"]);
   });
 
+  it("offers a retry for just the animals that failed", async () => {
+    let tigerFails = true;
+    const sightings = vi.fn(async (id: string) => {
+      if (id === "tiger" && tigerFails) {
+        throw new Error("offline");
+      }
+      return { ...lionSightings, speciesId: id };
+    });
+    const compare = createComparePanel(panel, loaders({ sightings }));
+    compare.update(picked);
+    compare.open();
+    await vi.waitFor(() => expect(panel.querySelector("table")).not.toBeNull());
+    const retry = panel.querySelector(".compare-message");
+    expect(retry?.textContent).toContain("Could not load Tiger.");
+
+    tigerFails = false;
+    retry?.querySelector("button")?.click();
+    await vi.waitFor(() => expect(cells()[0]).toEqual(["Places recorded", "3", "3"]));
+    expect(panel.querySelector(".compare-message")).toBeNull();
+  });
+
   it("closes with the button or Escape", () => {
     const compare = createComparePanel(panel, loaders());
     compare.open();

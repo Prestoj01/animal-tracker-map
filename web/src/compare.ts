@@ -126,7 +126,7 @@ export function createComparePanel(
   panel.replaceChildren(close, heading, body);
   panel.hidden = true;
 
-  const message = (text: string, retry?: () => void) => {
+  const messageParagraph = (text: string, retry?: () => void) => {
     const paragraph = document.createElement("p");
     paragraph.className = "compare-message";
     paragraph.setAttribute("role", "status");
@@ -138,7 +138,10 @@ export function createComparePanel(
       button.addEventListener("click", retry);
       paragraph.append(" ", button);
     }
-    body.replaceChildren(paragraph);
+    return paragraph;
+  };
+  const message = (text: string, retry?: () => void) => {
+    body.replaceChildren(messageParagraph(text, retry));
   };
 
   const table = (results: (Stats | null)[]) => {
@@ -198,7 +201,18 @@ export function createComparePanel(
     note.className = "compare-note";
     note.textContent =
       "Places are spots about 10 km across with at least one sighting. Latitudes come from those places.";
-    body.replaceChildren(table(stats), note);
+    const failed = picked.filter((_, index) => stats[index] === null);
+    // Data that did load is cached, so trying again only fetches the animals that failed.
+    const retry =
+      failed.length > 0
+        ? [
+            messageParagraph(
+              `Could not load ${failed.map(({ species }) => species.commonName).join(", ")}.`,
+              () => void render(),
+            ),
+          ]
+        : [];
+    body.replaceChildren(table(stats), ...retry, note);
   };
 
   // Where focus returns when the reader closes the panel themselves.
