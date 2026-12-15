@@ -1,34 +1,34 @@
 {
   "lion": {
-    "sightings": 1358,
+    "sightings": 1356,
     "tracks": 0
   },
   "tiger": {
-    "sightings": 425,
+    "sightings": 428,
     "tracks": 0
   },
   "cheetah": {
-    "sightings": 849,
+    "sightings": 845,
     "tracks": 0
   },
   "puma": {
-    "sightings": 1512,
+    "sightings": 1513,
     "tracks": 0
   },
   "african-bush-elephant": {
-    "sightings": 1349,
+    "sightings": 1350,
     "tracks": 0
   },
   "african-forest-elephant": {
-    "sightings": 353,
+    "sightings": 355,
     "tracks": 0
   },
   "giraffe": {
-    "sightings": 371,
+    "sightings": 372,
     "tracks": 0
   },
   "white-rhino": {
-    "sightings": 696,
+    "sightings": 699,
     "tracks": 0
   },
   "western-gorilla": {
@@ -44,7 +44,7 @@
     "tracks": 0
   },
   "polar-bear": {
-    "sightings": 1282,
+    "sightings": 1281,
     "tracks": 0
   },
   "brown-bear": {
@@ -52,23 +52,23 @@
     "tracks": 0
   },
   "grey-wolf": {
-    "sightings": 1706,
+    "sightings": 1711,
     "tracks": 0
   },
   "wildebeest": {
-    "sightings": 695,
+    "sightings": 697,
     "tracks": 0
   },
   "caribou": {
-    "sightings": 1030,
+    "sightings": 1032,
     "tracks": 0
   },
   "humpback-whale": {
-    "sightings": 1626,
+    "sightings": 1627,
     "tracks": 0
   },
   "blue-whale": {
-    "sightings": 1480,
+    "sightings": 1481,
     "tracks": 0
   },
   "whale-shark": {
@@ -76,15 +76,15 @@
     "tracks": 0
   },
   "great-white-shark": {
-    "sightings": 640,
+    "sightings": 638,
     "tracks": 0
   },
   "green-sea-turtle": {
-    "sightings": 1918,
+    "sightings": 1919,
     "tracks": 0
   },
   "emperor-penguin": {
-    "sightings": 732,
+    "sightings": 735,
     "tracks": 0
   },
   "bald-eagle": {
@@ -92,7 +92,7 @@
     "tracks": 4
   },
   "snowy-owl": {
-    "sightings": 997,
+    "sightings": 998,
     "tracks": 0
   }
 }
