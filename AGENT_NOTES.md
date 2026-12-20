@@ -3,6 +3,22 @@
 Notes from the daily code-improvement agent. Each run adds a dated entry; the
 date of the latest entry decides which repo the agent works on next.
 
+## 2026-12-20
+
+Changed:
+- Journey replay: screen readers now hear "Replaying the journeys", then "Replay finished" or "Replay stopped", through a hidden status message (`#playback-status`). The play button logic moved from main.ts to `web/src/replayControl.ts`, with tests. If the map can't play (not loaded yet), nothing is announced.
+- Animal group headings in the picker ("Big cats", "Birds"…) are now h2 instead of h3. They came straight after the page's h1, so screen-reader heading navigation skipped a level. They look the same.
+- Profile panel: it was an `<aside>` with `role="dialog"`, which ARIA doesn't allow, so it is now a `<div>`. Its name ("Lion profile") is set when it opens; before, it pointed at the heading, which isn't there while loading or after a failure, so the dialog had no name then.
+- Near me: the group button said "Show the nearest 4" even when only two animals were listed. It now says the real number (up to 4, the map's colour count), and is left out when only one animal is listed.
+- Near me: each row's "Show" button now tells screen readers which animal it adds ("Show Snowy owl on the map"); before, all five were just "Show".
+
+Checks: `npm ci`, lint, 219 tests and the build all passed. I served the built site and ran axe-core (from a scratch folder, not added to the repo) in headless Chromium on the map, About page, profile, Compare, Guess the animal, Near me, phone size, the failed-map state and failed data loads, with a stand-in map style in place of OpenFreeMap (which the sandbox can't reach). Axe found the heading and dialog-role problems fixed above and nothing else. I played, stopped and finished a replay with the bald eagle's tracks to check the announcements. No console errors besides the requests I blocked on purpose. The pipeline was not changed.
+
+Ideas for later:
+- Phones: with the drawer at peek height, Tab still moves through the animal list hidden below the screen edge. Making the off-screen part `inert` at peek would fix it, but it touches the drawer's layout, so it needs care.
+- The `pool: 'vmThreads'` test speed-up is still open; it is a test-config change, so ask first.
+- The desktop map-failure message no longer covered the Compare panel in today's check at 1280×800; the idea from 2026-12-08 can probably be dropped unless a tall profile still shows it.
+
 ## 2026-12-14
 
 Changed:

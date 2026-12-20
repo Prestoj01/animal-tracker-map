@@ -126,6 +126,9 @@ describe("createNearMe", () => {
       expect.stringContaining("Tiger"),
     ]);
     expect(container.textContent).toContain("stays on your device");
+    // Each row's button names its animal for screen readers.
+    const shows = [...container.querySelectorAll(".nearby-show")].map((show) => show.textContent);
+    expect(shows).toEqual(["Show Lion on the map", "Show Tiger on the map"]);
   });
 
   it("puts one animal, or all the nearest it lists, on the map", async () => {

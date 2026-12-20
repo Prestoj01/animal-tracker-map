@@ -129,11 +129,13 @@ export function createNearMe(container: HTMLElement, options: NearMeOptions): Ne
       const distance = document.createElement("span");
       distance.className = "nearby-distance";
       distance.textContent = formatDistance(km);
-      item.append(
-        name,
-        distance,
-        button("Show", () => options.onShow([species.id]), "nearby-show"),
-      );
+      const show = button("Show", () => options.onShow([species.id]), "nearby-show");
+      // Every row has a "Show" button, so screen readers also hear which animal it shows.
+      const which = document.createElement("span");
+      which.className = "visually-hidden";
+      which.textContent = ` ${species.commonName} on the map`;
+      show.append(which);
+      item.append(name, distance, show);
       list.append(item);
     }
     const actions = document.createElement("div");
