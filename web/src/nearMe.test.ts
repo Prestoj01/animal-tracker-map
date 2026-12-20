@@ -128,17 +128,43 @@ describe("createNearMe", () => {
     expect(container.textContent).toContain("stays on your device");
   });
 
-  it("puts one animal, or the nearest four, on the map", async () => {
+  it("puts one animal, or all the nearest it lists, on the map", async () => {
     const setup = options();
     await createNearMe(container, setup).start();
 
     (container.querySelector(".nearby-show") as HTMLButtonElement).click();
     expect(setup.onShow).toHaveBeenLastCalledWith(["lion"]);
+    // Only two animals are listed, so the button says two rather than four.
     const showAll = [...container.querySelectorAll("button")].find((button) =>
-      button.textContent?.includes("nearest 4"),
+      button.textContent?.startsWith("Show the nearest"),
     ) as HTMLButtonElement;
+    expect(showAll.textContent).toBe("Show the nearest 2");
     showAll.click();
     expect(setup.onShow).toHaveBeenLastCalledWith(["lion", "tiger"]);
+  });
+
+  it("offers the nearest four at most, and no group button for a single animal", async () => {
+    const many = ["lion", "tiger", "cheetah", "puma", "jaguar"].map((id) => ({
+      id,
+      commonName: id,
+      scientificName: id,
+    }));
+    const setup = options({
+      loadSpecies: async () => many,
+      loadPoints: async (id) =>
+        [[36.8 + many.findIndex((entry) => entry.id === id), -1.3]] as SightingPoint[],
+    });
+    await createNearMe(container, setup).start();
+    const showAll = [...container.querySelectorAll("button")].find((button) =>
+      button.textContent?.startsWith("Show the nearest"),
+    ) as HTMLButtonElement;
+    expect(showAll.textContent).toBe("Show the nearest 4");
+    showAll.click();
+    expect(setup.onShow).toHaveBeenLastCalledWith(["lion", "tiger", "cheetah", "puma"]);
+
+    await createNearMe(container, options({ loadSpecies: async () => many.slice(0, 1) })).start();
+    expect(container.querySelectorAll("li")).toHaveLength(1);
+    expect(container.textContent).not.toContain("Show the nearest");
   });
 
   it("explains a refused location and can try again", async () => {

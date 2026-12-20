@@ -1,6 +1,7 @@
 import { speciesIcon } from "./catalog";
 import type { Point, SightingPoint } from "./sightings";
 import type { Species } from "./species";
+import { SERIES_COLORS } from "./speciesPicker";
 
 const EARTH_RADIUS_KM = 6371;
 const LOCATE_TIMEOUT_MS = 15000;
@@ -137,10 +138,16 @@ export function createNearMe(container: HTMLElement, options: NearMeOptions): Ne
     }
     const actions = document.createElement("div");
     actions.className = "nearby-actions";
+    // As many as the map has colours for, and no more than are listed.
+    const showCount = Math.min(SERIES_COLORS.length, nearby.length);
+    if (showCount > 1) {
+      actions.append(
+        button(`Show the nearest ${showCount}`, () =>
+          options.onShow(nearby.slice(0, showCount).map(({ species }) => species.id)),
+        ),
+      );
+    }
     actions.append(
-      button("Show the nearest 4", () =>
-        options.onShow(nearby.slice(0, 4).map(({ species }) => species.id)),
-      ),
       button("Close", () => {
         container.hidden = true;
         // The focused Close button just disappeared, so send focus back to where Near me began.
