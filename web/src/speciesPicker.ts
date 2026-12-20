@@ -334,7 +334,8 @@ function showPicker(
         return null;
       }
       const section = element("section", "species-group");
-      const title = element("h3", "group-title", group);
+      // The sidebar's top heading is the h1, so the groups are the next level down.
+      const title = element("h2", "group-title", group);
       const list = element("ul", "species-grid");
       list.append(...members.map((card) => card.item));
       section.append(title, list);

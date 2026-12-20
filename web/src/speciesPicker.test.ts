@@ -159,7 +159,7 @@ describe("renderSpeciesPicker", () => {
     expect(clearButton().disabled).toBe(true);
   });
 
-  it("groups cards under headings", async () => {
+  it("groups cards under second-level headings", async () => {
     const mixed: Species[] = [
       { id: "lion", commonName: "Lion", scientificName: "Panthera leo" },
       { id: "bald-eagle", commonName: "Bald eagle", scientificName: "Haliaeetus" },
@@ -168,7 +168,7 @@ describe("renderSpeciesPicker", () => {
     await renderSpeciesPicker(container, async () => mixed, handlers);
 
     const groups = [...container.querySelectorAll(".species-group")].map((group) => [
-      group.querySelector("h3")?.textContent,
+      group.querySelector("h2")?.textContent,
       [...group.querySelectorAll("input")].map((input) => input.value),
     ]);
     expect(groups).toEqual([
