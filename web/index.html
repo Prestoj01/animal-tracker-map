@@ -85,7 +85,8 @@
       </section>
       <section id="game" class="game panel" aria-label="Guess the animal" hidden></section>
       <p id="map-status" class="map-status panel" role="status">Loading map…</p>
-      <aside id="profile" class="profile panel" hidden></aside>
+      <!-- A div, since the panel is a dialog and an aside can't take that role. -->
+      <div id="profile" class="profile panel" hidden></div>
       <aside id="compare-panel" class="profile compare panel" aria-label="Compare animals" hidden></aside>
       <ul id="legend" class="legend panel" aria-label="Animals on the map" hidden></ul>
       <div id="playback" class="playback panel" hidden>

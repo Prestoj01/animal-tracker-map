@@ -27,7 +27,7 @@ function flush() {
 }
 
 beforeEach(() => {
-  panel = document.createElement("aside");
+  panel = document.createElement("div");
   document.body.replaceChildren(panel);
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -57,6 +57,21 @@ describe("createProfilePanel", () => {
     expect(panel.textContent).not.toContain("Conservation status");
     const links = [...panel.querySelectorAll("a")].map((anchor) => anchor.href);
     expect(links).toContain("https://en.wikipedia.org/wiki/Cougar");
+  });
+
+  it("is a dialog named after the animal, even while loading or after a failure", async () => {
+    const profilePanel = createProfilePanel(
+      panel,
+      () => Promise.reject(new Error("offline")),
+      async () => summary,
+    );
+    profilePanel.open(puma);
+    expect(panel.getAttribute("role")).toBe("dialog");
+    expect(panel.getAttribute("aria-label")).toBe("Puma profile");
+
+    await flush();
+    expect(panel.textContent).toContain("Could not load this profile.");
+    expect(panel.getAttribute("aria-label")).toBe("Puma profile");
   });
 
   it("groups large counts the English way whatever the browser's language", async () => {

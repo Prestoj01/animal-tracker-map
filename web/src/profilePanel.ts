@@ -70,7 +70,6 @@ function renderProfile(
   }
 
   const heading = document.createElement("h2");
-  heading.id = "profile-title";
   heading.textContent = `${speciesIcon(species.id)} ${species.commonName}`;
   const scientific = document.createElement("em");
   scientific.textContent = species.scientificName;
@@ -110,7 +109,6 @@ export function createProfilePanel(
   body.className = "profile-body";
   panel.replaceChildren(close, body);
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-labelledby", "profile-title");
   panel.hidden = true;
 
   // Remembered so focus can return where the reader left off.
@@ -157,6 +155,8 @@ export function createProfilePanel(
       if (panel.hidden) {
         returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       }
+      // Named here rather than by its heading, which isn't there while loading or after a failure.
+      panel.setAttribute("aria-label", `${species.commonName} profile`);
       panel.hidden = false;
       void show(species);
       close.focus();
