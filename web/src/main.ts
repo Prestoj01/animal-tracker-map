@@ -14,6 +14,7 @@ import { cached, createSightingsController } from "./sightingsController";
 import { once } from "./once";
 import { loadSpecies as fetchSpecies } from "./species";
 import { copyText, readAnimals, withAnimals } from "./shareLink";
+import { createReplayControl } from "./replayControl";
 import { renderSpeciesPicker, SURPRISE_COUNT, type PickerApi } from "./speciesPicker";
 import { loadSummary } from "./summary";
 import { createTimeline } from "./timeline";
@@ -42,7 +43,7 @@ const map = createLazyMap(
         // Only worth offering while there are tracks to colour.
         trackColouringPanel.hidden = !hasTracks;
         if (!hasTracks) {
-          stopReplay?.();
+          replay.stop();
         }
       },
     }),
@@ -51,32 +52,24 @@ const map = createLazyMap(
 );
 
 // Replays every track on the map from its start, as a moving dot drawing its line.
-const playButton = byId("play-tracks");
-const progressBar = byId("playback-progress");
 const tracksSwitch = byId("layer-toggles").querySelector<HTMLInputElement>('input[value="tracks"]');
-let stopReplay: (() => void) | null = null;
-playButton.addEventListener("click", () => {
-  if (stopReplay) {
-    stopReplay();
-    return;
-  }
-  // A replay is pointless with tracks hidden, so show them.
-  if (tracksSwitch && !tracksSwitch.checked) {
-    tracksSwitch.checked = true;
-    map.setKindVisible("tracks", true);
-  }
-  playButton.textContent = "■ Stop";
-  stopReplay = map.playTracks({
-    onProgress: (progress) => {
-      progressBar.style.width = `${progress * 100}%`;
+const replay = createReplayControl(
+  {
+    button: byId("play-tracks"),
+    progress: byId("playback-progress"),
+    status: byId("playback-status"),
+  },
+  {
+    play: (handlers) => map.playTracks(handlers),
+    beforePlay: () => {
+      // A replay is pointless with tracks hidden, so show them.
+      if (tracksSwitch && !tracksSwitch.checked) {
+        tracksSwitch.checked = true;
+        map.setKindVisible("tracks", true);
+      }
     },
-    onEnd: () => {
-      stopReplay = null;
-      playButton.textContent = "▶ Play journeys";
-      progressBar.style.width = "0";
-    },
-  });
-});
+  },
+);
 
 // Both are shared by the cards and the profile panel, so each loads once.
 const summary = once(loadSummary);
